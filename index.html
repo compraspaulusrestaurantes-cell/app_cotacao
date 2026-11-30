@@ -2599,7 +2599,7 @@ var QRCode;
   var SUPABASE_URL = 'https://dqghwfrmodulnevzpgbw.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_nNk6sJNE-7NzraHnjXliLQ_nRfeWtZb';
   var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  var APP_VERSION = '2026-11-26 · versão 23';
+  var APP_VERSION = '2026-11-26 · versão 24';
   var APP_BASE_URL = 'https://compraspaulusrestaurantes-cell.github.io/app_cotacao/';
   var DEFAULT_SUPPLIER_NAME = 'Distribuidora Bom Preço';
   var SUPPLIERS_SEED = [
@@ -4329,12 +4329,12 @@ var QRCode;
     var compact = q.items.length > 15;
     function keycap(n){ return n <= 9 ? (n + '\uFE0F\u20E3') : ('▪️ ' + n + '.'); }
     var lines = [];
-    lines.push('*PAULU\'S RESTAURANTES* 🍽️');
+    lines.push('*PAULU\'S RESTAURANTES* \u2B50');
     lines.push('*Pedido de cotação' + (q.number ? ' #' + q.number : '') + '* — ' + fmtDate(q.createdAt || new Date()));
     lines.push('');
     lines.push('Olá! Poderia me passar *preço e condições* dos itens abaixo?');
     lines.push('');
-    lines.push('📦 *ITENS*');
+    lines.push('\u2611\uFE0F *ITENS*');
     lines.push(SEP);
     q.items.forEach(function(it, i){
       var qtyText = fmtQty(it.qty) + ' ' + itemUnitLabel(it);
@@ -4343,19 +4343,18 @@ var QRCode;
       } else {
         lines.push(keycap(i + 1) + ' *' + it.name + '*');
         lines.push('      ' + qtyText);
-        if(it.obs) lines.push('      📝 ' + it.obs);
+        if(it.obs) lines.push('      \u270F\uFE0F ' + it.obs);
         lines.push('');
       }
     });
     if(compact) lines.push('');
     lines.push(SEP);
     if(RESP_READY && q.id && isQuotationOpen(q)){
-      lines.push('💬 Responda *pelo link*, sem precisar de login:');
+      lines.push('\u27A1\uFE0F Responda *pelo link*, sem precisar de login:');
       lines.push(quotationLink(q));
       lines.push('Lá você coloca o *preço*, a *marca* e uma *observação* de cada item.');
-      lines.push('Se preferir, pode responder aqui mesmo.');
     } else {
-      lines.push('💬 Me responda com o *preço de cada item* (e a marca, se tiver).');
+      lines.push('\u27A1\uFE0F Me responda com o *preço de cada item* (e a marca, se tiver).');
     }
     lines.push('Obrigado!');
     return lines.join('\n');
@@ -5863,12 +5862,12 @@ var QRCode;
     var total = Number(order.total);
     if(!total && items.length) total = items.reduce(function(sum, it){ return sum + it.qty * it.price; }, 0);
     var lines = [];
-    lines.push('*PAULU\'S RESTAURANTES* 🍽️');
+    lines.push('*PAULU\'S RESTAURANTES* \u2B50');
     lines.push('*Pedido ' + order.code + '*');
     lines.push('');
     lines.push('Olá' + (supplier ? ', *' + supplier.name + '*' : '') + '! Segue o nosso pedido:');
     lines.push('');
-    lines.push('📦 *ITENS*');
+    lines.push('\u2611\uFE0F *ITENS*');
     lines.push(SEP);
     if(items.length === 0) lines.push('(itens do pedido)');
     items.forEach(function(it, i){
@@ -5878,15 +5877,15 @@ var QRCode;
         lines.push('• ' + it.name + (it.obs ? ' (' + it.obs + ')' : '') + ' — ' + qtyText + ' × ' + money(it.price) + ' = ' + sub);
       } else {
         lines.push(keycap(i + 1) + ' *' + it.name + '*');
-        if(it.obs) lines.push('      📝 ' + it.obs);
+        if(it.obs) lines.push('      \u270F\uFE0F ' + it.obs);
         lines.push('      ' + qtyText + ' × ' + money(it.price) + ' = ' + sub);
         lines.push('');
       }
     });
     if(compact) lines.push('');
     lines.push(SEP);
-    lines.push('💰 *TOTAL: ' + money(total || 0) + '*');
-    lines.push('📅 *Entrega prevista:* ' + fmtDateStr(order.delivery_date));
+    lines.push('\u2705 *TOTAL: ' + money(total || 0) + '*');
+    lines.push('\u23F0 *Entrega prevista:* ' + fmtDateStr(order.delivery_date));
     if(order.id){
       lines.push('');
       lines.push('✅ *Para CONFIRMAR o pedido, toque no link:*');
