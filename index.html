@@ -1715,7 +1715,8 @@ window.PaulusNF = (function(){
               </div>
               <div class="row-main"><div class="row-title">Enviar via WhatsApp</div><div class="row-sub" id="pedido-whatsapp-sub">avisar o fornecedor sobre este pedido</div></div>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-soft)" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
-            </a>
+ </a>
+            <button type="button" class="btn btn-ghost" id="pedido-copiar-btn" style="align-self:center;">Copiar com emojis</button>
             <button class="card row" data-nav="nota" style="flex:1 1 260px; min-width:240px; text-align:left; border:1px solid var(--line); background:#fff;">
               <div style="width:44px; height:44px; border-radius:10px; background:var(--green-tint); display:flex; align-items:center; justify-content:center; flex:0 0 auto;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M6 2h9l3 3v17H6z"/><path d="M14 2v4h4"/><path d="M9 12h6M9 16h6"/></svg>
@@ -1834,10 +1835,10 @@ window.PaulusNF = (function(){
       <pre id="share-preview" style="white-space:pre-wrap; word-break:break-word; background:#F7F5EE; border:1px solid var(--line); border-radius:12px; padding:14px; font-family:inherit; font-size:13px; line-height:1.5; max-height:320px; overflow:auto; margin:14px 0;"></pre>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <a id="share-whatsapp" class="btn btn-primary" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Enviar via WhatsApp</a>
-        <button type="button" class="btn btn-ghost" id="share-copy">Copiar mensagem</button>
+        <button type="button" class="btn btn-ghost" id="share-copy">Copiar mensagem com emojis</button>
         <button type="button" class="btn btn-ghost" id="share-ver">Ver cotação</button>
       </div>
-      <div style="font-size:11px; color:var(--ink-soft); margin-top:10px;">O WhatsApp abre para você escolher quem vai receber (contato ou grupo). Dá para copiar e reenviar a mesma mensagem depois, na aba Cotação.</div>
+      <div style="font-size:11px; color:var(--ink-soft); margin-top:10px;">O WhatsApp abre para você escolher quem vai receber (contato ou grupo). O botão envia esta versão, <b>sem emojis</b>, porque os emojis que vão dentro do link do WhatsApp chegam como “�”. Quer com emojis? Use <b>Copiar mensagem com emojis</b> e cole no WhatsApp. Dá para copiar e reenviar a mesma mensagem depois, na aba Cotação.</div>
     </div>
   </div>
 
@@ -2599,7 +2600,7 @@ var QRCode;
   var SUPABASE_URL = 'https://dqghwfrmodulnevzpgbw.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_nNk6sJNE-7NzraHnjXliLQ_nRfeWtZb';
   var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  var APP_VERSION = '2026-11-26 · versão 24';
+  var APP_VERSION = '2026-11-26 · versão 25';
   var APP_BASE_URL = 'https://compraspaulusrestaurantes-cell.github.io/app_cotacao/';
   var DEFAULT_SUPPLIER_NAME = 'Distribuidora Bom Preço';
   var SUPPLIERS_SEED = [
@@ -4323,18 +4324,21 @@ var QRCode;
 
   function quotationById(id){ return QUOTATIONS.filter(function(q){ return q.id === id; })[0]; }
 
-  // The text the buyer sends to the suppliers (plain text, formatted with WhatsApp's own markup)
-  function buildQuotationMessage(q){
+  // The text the buyer sends to the suppliers (formatted with WhatsApp's own markup).
+  // plain = false: with emojis (the "Copiar mensagem" button: copy and paste keeps them).
+  // plain = true : without emojis (the WhatsApp button): in the buyers' setup, emojis that travel inside the wa.me link arrive as "?" (accents and symbols such as • and ━ arrive fine).
+  function buildQuotationMessage(q, plain){
     var SEP = '━━━━━━━━━━━━━━';
     var compact = q.items.length > 15;
-    function keycap(n){ return n <= 9 ? (n + '\uFE0F\u20E3') : ('▪️ ' + n + '.'); }
+    var E = plain ? { star: '', box: '', pen: 'Obs: ', arrow: '' } : { star: ' \u2B50', box: '\u2611\uFE0F ', pen: '\u270F\uFE0F ', arrow: '\u27A1\uFE0F ' };
+    function keycap(n){ return plain ? (n + ')') : (n <= 9 ? (n + '\uFE0F\u20E3') : ('\u25AA\uFE0F ' + n + '.')); }
     var lines = [];
-    lines.push('*PAULU\'S RESTAURANTES* \u2B50');
+    lines.push('*PAULU\'S RESTAURANTES*' + E.star);
     lines.push('*Pedido de cotação' + (q.number ? ' #' + q.number : '') + '* — ' + fmtDate(q.createdAt || new Date()));
     lines.push('');
     lines.push('Olá! Poderia me passar *preço e condições* dos itens abaixo?');
     lines.push('');
-    lines.push('\u2611\uFE0F *ITENS*');
+    lines.push(E.box + '*ITENS*');
     lines.push(SEP);
     q.items.forEach(function(it, i){
       var qtyText = fmtQty(it.qty) + ' ' + itemUnitLabel(it);
@@ -4343,18 +4347,18 @@ var QRCode;
       } else {
         lines.push(keycap(i + 1) + ' *' + it.name + '*');
         lines.push('      ' + qtyText);
-        if(it.obs) lines.push('      \u270F\uFE0F ' + it.obs);
+        if(it.obs) lines.push('      ' + E.pen + it.obs);
         lines.push('');
       }
     });
     if(compact) lines.push('');
     lines.push(SEP);
     if(RESP_READY && q.id && isQuotationOpen(q)){
-      lines.push('\u27A1\uFE0F Responda *pelo link*, sem precisar de login:');
+      lines.push(E.arrow + 'Responda *pelo link*, sem precisar de login:');
       lines.push(quotationLink(q));
       lines.push('Lá você coloca o *preço*, a *marca* e uma *observação* de cada item.');
     } else {
-      lines.push('\u27A1\uFE0F Me responda com o *preço de cada item* (e a marca, se tiver).');
+      lines.push(E.arrow + 'Me responda com o *preço de cada item* (e a marca, se tiver).');
     }
     lines.push('Obrigado!');
     return lines.join('\n');
@@ -4383,7 +4387,7 @@ var QRCode;
   var shareQuotationId = null;
   function openShareModal(q, title){
     shareQuotationId = q.id;
-    var msg = buildQuotationMessage(q);
+    var msg = buildQuotationMessage(q, true);   // what the WhatsApp button sends (no emojis)
     document.getElementById('share-title').textContent = title || 'Mensagem da cotação';
     document.getElementById('share-sub').textContent = quotationName(q) + (q.createdAt ? ' · ' + fmtDateTime(q.createdAt) : '');
     document.getElementById('share-preview').textContent = msg;
@@ -5846,7 +5850,9 @@ var QRCode;
 
     var supplier = SUPPLIERS.filter(function(s){ return s.id === order.supplier_id; })[0];
     var phoneDigits = normalizePhoneForWhatsApp(supplier ? supplier.phone : null);
-    var msg = buildWhatsAppMessage(order, supplier, state.currentOrderItems || []);
+    var msg = buildWhatsAppMessage(order, supplier, state.currentOrderItems || [], true);   // what the WhatsApp button sends (no emojis)
+    var msgEmoji = buildWhatsAppMessage(order, supplier, state.currentOrderItems || [], false);   // what "Copiar com emojis" copies
+    document.getElementById('pedido-copiar-btn').onclick = async function(){ var ok = await copyText(msgEmoji); showBuyerToast(ok ? 'Mensagem copiada com emojis! É só colar no WhatsApp.' : 'Não consegui copiar automaticamente.'); };
     var waBtn = document.getElementById('pedido-whatsapp-btn');
     waBtn.href = (phoneDigits ? 'https://wa.me/' + phoneDigits : 'https://wa.me/') + '?text=' + encodeURIComponent(msg);
     document.getElementById('pedido-whatsapp-sub').textContent = phoneDigits
@@ -5855,19 +5861,21 @@ var QRCode;
   }
 
   // Builds the WhatsApp text using WhatsApp's own formatting (*bold*), one block per item and a clear total.
-  function buildWhatsAppMessage(order, supplier, items){
+  // plain = true: without emojis (the WhatsApp button); false: with emojis (copy and paste). See buildQuotationMessage.
+  function buildWhatsAppMessage(order, supplier, items, plain){
     var SEP = '━━━━━━━━━━━━━━';
     var compact = items.length > 15; // very long orders: one line per item so the link stays short enough
-    function keycap(n){ return n <= 9 ? (n + '\uFE0F\u20E3') : ('▪️ ' + n + '.'); }
+    var E = plain ? { star: '', box: '', pen: 'Obs: ', ok: '', clock: '' } : { star: ' \u2B50', box: '\u2611\uFE0F ', pen: '\u270F\uFE0F ', ok: '\u2705 ', clock: '\u23F0 ' };
+    function keycap(n){ return plain ? (n + ')') : (n <= 9 ? (n + '\uFE0F\u20E3') : ('\u25AA\uFE0F ' + n + '.')); }
     var total = Number(order.total);
     if(!total && items.length) total = items.reduce(function(sum, it){ return sum + it.qty * it.price; }, 0);
     var lines = [];
-    lines.push('*PAULU\'S RESTAURANTES* \u2B50');
+    lines.push('*PAULU\'S RESTAURANTES*' + E.star);
     lines.push('*Pedido ' + order.code + '*');
     lines.push('');
     lines.push('Olá' + (supplier ? ', *' + supplier.name + '*' : '') + '! Segue o nosso pedido:');
     lines.push('');
-    lines.push('\u2611\uFE0F *ITENS*');
+    lines.push(E.box + '*ITENS*');
     lines.push(SEP);
     if(items.length === 0) lines.push('(itens do pedido)');
     items.forEach(function(it, i){
@@ -5877,18 +5885,18 @@ var QRCode;
         lines.push('• ' + it.name + (it.obs ? ' (' + it.obs + ')' : '') + ' — ' + qtyText + ' × ' + money(it.price) + ' = ' + sub);
       } else {
         lines.push(keycap(i + 1) + ' *' + it.name + '*');
-        if(it.obs) lines.push('      \u270F\uFE0F ' + it.obs);
+        if(it.obs) lines.push('      ' + E.pen + it.obs);
         lines.push('      ' + qtyText + ' × ' + money(it.price) + ' = ' + sub);
         lines.push('');
       }
     });
     if(compact) lines.push('');
     lines.push(SEP);
-    lines.push('\u2705 *TOTAL: ' + money(total || 0) + '*');
-    lines.push('\u23F0 *Entrega prevista:* ' + fmtDateStr(order.delivery_date));
+    lines.push(E.ok + '*TOTAL: ' + money(total || 0) + '*');
+    lines.push(E.clock + '*Entrega prevista:* ' + fmtDateStr(order.delivery_date));
     if(order.id){
       lines.push('');
-      lines.push('✅ *Para CONFIRMAR o pedido, toque no link:*');
+      lines.push(E.ok + '*Para CONFIRMAR o pedido, toque no link:*');
       lines.push(APP_BASE_URL + '?confirmar=' + order.id);
     }
     return lines.join('\n');
