@@ -993,6 +993,58 @@ html, body {
 /* ---------- Dashboard: filtros ---------- */
 #buyer-root .dash-filter label { display:block; font-size:12px; color:var(--ink-soft); margin-bottom:4px }
 #buyer-root .dash-filter input[type="date"] { border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; background:#fff; font-family:inherit; color:var(--ink); min-height:42px; box-sizing:border-box }
+
+/* ---- Editar pedido ---- */
+#buyer-root .oe-heads, #buyer-root .oe-item { display:grid; grid-template-columns:minmax(0,1fr) 110px 120px 110px 32px; gap:10px; align-items:center }
+#buyer-root .oe-heads { padding:0 12px 6px; font-size:12px; font-weight:600; color:var(--ink-faint) }
+#buyer-root .oe-item { padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; margin-bottom:8px }
+#buyer-root .oe-item.chg { border-color:var(--amber); background:var(--amber-tint) }
+#buyer-root .oe-item.new { border-color:var(--green); background:var(--green-tint) }
+#buyer-root .oe-name { font-weight:600; word-break:break-word }
+#buyer-root .oe-un { font-size:12px; color:var(--ink-faint) }
+#buyer-root .oe-was { font-size:11px; color:var(--amber-dark); margin-top:2px }
+#buyer-root .oe-was:empty { display:none }
+#buyer-root .oe-in { width:100%; min-width:0; border:1px solid var(--line-strong); border-radius:8px; padding:8px 10px; font-size:13px; font-family:inherit; background:#fff }
+#buyer-root .oe-lb { display:none; font-size:11px; font-weight:600; color:var(--ink-soft); margin-bottom:2px }
+#buyer-root .oe-tot { text-align:right; font-weight:600; font-variant-numeric:tabular-nums }
+#buyer-root .oe-x { border:0; background:none; color:var(--red); font-size:22px; line-height:1; cursor:pointer; border-radius:6px; padding:2px 6px }
+#buyer-root .oe-x:hover { background:var(--red-tint) }
+#buyer-root .oe-obsrow { grid-column:1 / -1; display:none }
+#buyer-root .oe-item.show-obs .oe-obsrow { display:block }
+#buyer-root .oe-obs-btn { font-size:11px; margin-top:2px }
+#buyer-root .oe-sum { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; padding-top:12px; margin-top:4px; border-top:1px solid var(--line) }
+#buyer-root .oe-bar { position:sticky; bottom:0; background:var(--paper); border-top:1px solid var(--line); margin:16px -18px 0; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; z-index:5 }
+#buyer-root #oe-removed { margin-top:6px; padding:10px 12px; border:1px dashed var(--red); border-radius:10px; font-size:13px }
+#buyer-root .oe-rm-title { font-size:12px; font-weight:600; color:var(--red); margin-bottom:4px }
+#buyer-root .oe-rm-row { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:2px 0 }
+#buyer-root .oe-res { display:flex; justify-content:space-between; gap:10px; width:100%; text-align:left; border:0; background:none; padding:8px 10px; border-radius:8px; font:inherit; cursor:pointer }
+#buyer-root .oe-res:hover, #buyer-root .oe-res:focus-visible { background:var(--green-tint) }
+#buyer-root .oe-msg { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:12.5px; white-space:pre-wrap; margin:12px 0; max-height:230px; overflow:auto; font-family:inherit }
+#buyer-root .oe-hist { display:flex; flex-direction:column; gap:16px }
+#buyer-root .oe-ev { border-left:3px solid var(--line-strong); padding:2px 0 2px 14px }
+#buyer-root .oe-ev.last { border-color:var(--amber) }
+#buyer-root .oe-chg { margin:8px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px }
+#buyer-root .oe-chg li { display:grid; grid-template-columns:minmax(120px,190px) 1fr; gap:10px; align-items:baseline; font-size:13px }
+#buyer-root .oe-k { color:var(--ink-soft) }
+#buyer-root .oe-from { background:var(--red-tint); color:var(--red); padding:1px 7px; border-radius:6px; text-decoration:line-through }
+#buyer-root .oe-to { background:var(--green-tint); color:var(--green); padding:1px 7px; border-radius:6px; font-weight:600 }
+#buyer-root .oe-arrow { color:var(--ink-faint); margin:0 6px }
+#buyer-root .oe-cmp { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+#buyer-root .oe-cap { font-size:12px; font-weight:600; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px }
+#buyer-root .oe-cmp-row { display:flex; justify-content:space-between; gap:10px; padding:3px 0; font-size:13px; font-variant-numeric:tabular-nums }
+#buyer-root .oe-cmp-sum { border-top:1px solid var(--line); margin-top:6px; padding-top:8px }
+@media (max-width: 880px) { #buyer-root .oe-bar { bottom:var(--bottomnav-h) } }
+@media (max-width: 680px) {
+  #buyer-root .oe-heads { display:none }
+  #buyer-root .oe-item { grid-template-columns:1fr 1fr; gap:8px }
+  #buyer-root .oe-nm, #buyer-root .oe-tot, #buyer-root .oe-obsrow { grid-column:1 / -1 }
+  #buyer-root .oe-tot { text-align:left }
+  #buyer-root .oe-x { position:absolute; top:6px; right:8px }
+  #buyer-root .oe-item { position:relative; padding-right:36px }
+  #buyer-root .oe-lb { display:block }
+  #buyer-root .oe-chg li { grid-template-columns:1fr }
+  #buyer-root .oe-cmp { grid-template-columns:1fr }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1677,26 +1729,57 @@ window.PaulusNF = (function(){
             <select id="ped-owner-filter"><option value="">Todos os compradores</option></select>
           </div>
 
-          <div class="card" id="pedido-edit-form" style="display:none; margin-bottom:20px;">
-            <input type="hidden" id="pe-id">
-            <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px;">
-              <div class="field" style="flex:1 1 140px;"><label for="pe-code">Código</label><input id="pe-code" type="text"></div>
-              <div class="field" style="flex:1 1 160px;"><label for="pe-status">Status</label>
-                <select id="pe-status" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px;">
+          <div class="list" id="pedidos-list"></div>
+        </div>
+
+        <div id="pedidos-edit-view" style="display:none;">
+          <button class="btn btn-ghost" id="oe-voltar" style="margin-bottom:16px;">&larr; Todos os pedidos</button>
+          <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:14px; gap:10px;">
+            <div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><h2 id="oe-title" style="font-size:20px;">Editar pedido</h2><span class="badge badge-green" id="oe-badge"></span></div>
+              <div class="row-sub" id="oe-sub"></div>
+            </div>
+          </div>
+          <div class="banner banner-amber" id="oe-warn" style="display:none; margin-bottom:14px;"><div><b>Este pedido já foi entregue e conferido.</b> Se você mudar quantidades ou preços, o total passa a refletir a alteração e a conferência pode ficar diferente do que o recebimento registrou. O que já chegou é mantido, e tudo fica gravado no histórico.</div></div>
+          <div class="card" style="margin-bottom:14px;">
+            <h3 style="font-size:16px; margin-bottom:12px;">Fornecedor e entrega</h3>
+            <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
+              <div class="field" style="flex:1 1 220px;"><label for="oe-forn">Fornecedor</label><select id="oe-forn" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px;"></select></div>
+              <div class="field" style="flex:1 1 160px;"><label for="oe-entrega">Data de entrega</label><input id="oe-entrega" type="date"></div>
+              <div class="field" id="oe-status-wrap" style="flex:1 1 200px;"><label for="oe-status">Situação</label>
+                <select id="oe-status" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px;">
                   <option value="rascunho">Rascunho · aguardando confirmação</option>
                   <option value="enviado">Pedido enviado</option>
                   <option value="confirmado">Confirmado pelo fornecedor</option>
                   <option value="a_caminho">A caminho</option>
                 </select>
               </div>
-              <div class="field" style="flex:1 1 160px;"><label for="pe-entrega">Data de entrega</label><input id="pe-entrega" type="date"></div>
-              <div class="field" style="flex:1 1 140px;"><label for="pe-total">Valor total</label><input id="pe-total" type="text"></div>
             </div>
-            <button class="btn btn-primary" id="pedido-edit-save">Salvar alterações</button>
-            <button class="btn btn-ghost" id="pedido-edit-cancel" style="margin-left:8px;">Cancelar</button>
+            <div id="oe-supplier-note" class="row-sub" style="display:none; color:var(--amber-dark); margin-bottom:10px;">Fornecedor trocado: os preços abaixo continuam os do fornecedor anterior até você ajustar.</div>
+            <div class="field"><label for="oe-obs">Observações do pedido</label><textarea id="oe-obs" rows="2" maxlength="1000" placeholder="Ex.: entregar até 7h" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; font-family:inherit; resize:vertical;"></textarea></div>
           </div>
-
-          <div class="list" id="pedidos-list"></div>
+          <div class="card">
+            <div class="row" style="justify-content:space-between; margin-bottom:10px; gap:10px;">
+              <div><h3 style="font-size:16px;">Itens do pedido</h3><div class="row-sub" id="oe-count-note"></div></div>
+              <button type="button" class="btn btn-ghost" id="oe-add">+ Incluir produto</button>
+            </div>
+            <div id="oe-add-box" style="display:none; border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:12px;">
+              <label for="oe-add-search" class="sr-only">Buscar produto</label>
+              <input id="oe-add-search" type="text" placeholder="Buscar produto pelo nome" autocomplete="off" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px;">
+              <div id="oe-add-results" style="margin-top:8px;"></div>
+            </div>
+            <div class="oe-heads"><span>Produto</span><span>Quantidade</span><span>Preço unit.</span><span style="text-align:right;">Total</span><span></span></div>
+            <div id="oe-items"></div>
+            <div id="oe-removed" style="display:none;"></div>
+            <div class="oe-sum">
+              <span class="row-sub" id="oe-sum-note"></span>
+              <span><s id="oe-old-total" style="color:var(--ink-faint); margin-right:8px;"></s><span id="oe-new-total" style="font-size:22px; font-weight:700; font-family:'Fraunces',serif;"></span></span>
+            </div>
+          </div>
+          <div class="oe-bar">
+            <span class="row-sub">Ao salvar, o pedido é marcado como <b>Editado</b> e a mudança fica no histórico.</span>
+            <div style="display:flex; gap:8px;"><button class="btn btn-ghost" id="oe-cancel">Cancelar</button><button class="btn btn-primary" id="oe-save">Salvar alterações</button></div>
+          </div>
         </div>
 
         <div id="pedidos-detail-view" style="display:none;">
@@ -1705,6 +1788,8 @@ window.PaulusNF = (function(){
             <div style="text-align:center; margin-bottom:20px;">
               <div id="pedido-detail-code" style="font-size:18px; font-weight:600; font-family:'Fraunces',serif;">—</div>
               <div id="pedido-detail-sub" style="font-size:13px; color:var(--ink-soft);">—</div>
+              <div id="pedido-detail-obs" style="display:none; font-size:13px; color:var(--ink-soft); margin-top:4px;"></div>
+              <div id="pedido-detail-edited" style="display:none; margin-top:10px; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;"><span class="badge badge-amber">Editado</span><span id="pedido-detail-edited-txt" style="font-size:12px; color:var(--ink-soft);"></span><button type="button" class="btn btn-ghost" data-action="ver-alteracoes-detail" style="padding:4px 10px; font-size:12px;">Ver alterações</button></div>
             </div>
             <div class="stepper-track" id="tracker"></div>
           </div>
@@ -1964,6 +2049,30 @@ window.PaulusNF = (function(){
         <button class="btn btn-primary" id="review-confirm">Confirmar</button>
         <button class="btn btn-ghost" id="review-cancel">Cancelar</button>
       </div>
+    </div>
+  </div>
+
+  <div id="oe-sent-overlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15,30,25,.55); z-index:85; align-items:flex-start; justify-content:center; padding:24px 16px; overflow-y:auto;">
+    <div class="card" style="width:min(520px,100%); margin:auto;" role="dialog" aria-modal="true" aria-labelledby="oe-sent-title">
+      <div style="display:flex; gap:10px; align-items:center; margin-bottom:6px;"><span class="badge badge-green">Salvo</span><h2 id="oe-sent-title" style="font-size:18px;">Pedido atualizado</h2></div>
+      <p class="row-sub" id="oe-sent-text" style="margin:0;"></p>
+      <pre id="oe-sent-msg" class="oe-msg"></pre>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn btn-primary" id="oe-sent-wa" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Reenviar pelo WhatsApp</a>
+        <button type="button" class="btn btn-ghost" id="oe-sent-copy">Copiar com emojis</button>
+        <button type="button" class="btn btn-ghost" id="oe-sent-close">Agora não</button>
+      </div>
+      <div id="oe-sent-old" class="row-sub" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">Avise também <b id="oe-sent-old-name"></b> de que o pedido foi cancelado: <a id="oe-sent-old-wa" href="#" target="_blank" rel="noopener">abrir mensagem no WhatsApp</a></div>
+      <p class="row-sub" style="margin:12px 0 0;">Se agora não der, o pedido continua com o botão de WhatsApp na tela dele, já com os valores novos.</p>
+    </div>
+  </div>
+  <div id="oe-hist-overlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15,30,25,.55); z-index:85; align-items:flex-start; justify-content:center; padding:24px 16px; overflow-y:auto;">
+    <div class="card" style="width:min(760px,100%); margin:auto;" role="dialog" aria-modal="true" aria-labelledby="oe-hist-title">
+      <div class="row" style="justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+        <h2 id="oe-hist-title" style="font-size:20px;">Alterações do pedido</h2>
+        <button type="button" id="oe-hist-close" aria-label="Fechar" style="background:none; border:none; font-size:26px; line-height:1; cursor:pointer; color:var(--ink-soft);">&times;</button>
+      </div>
+      <div id="oe-hist-body"></div>
     </div>
   </div>
 
@@ -2600,7 +2709,7 @@ var QRCode;
   var SUPABASE_URL = 'https://dqghwfrmodulnevzpgbw.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_nNk6sJNE-7NzraHnjXliLQ_nRfeWtZb';
   var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  var APP_VERSION = '2026-11-26 · versão 26';
+  var APP_VERSION = '2026-12-29 · versão 27';
   var APP_BASE_URL = 'https://compraspaulusrestaurantes-cell.github.io/app_cotacao/';
   var DEFAULT_SUPPLIER_NAME = 'Distribuidora Bom Preço';
   var SUPPLIERS_SEED = [
@@ -5848,11 +5957,13 @@ var QRCode;
     state.viewingOrder = null;
     document.getElementById('pedidos-list-view').style.display = 'block';
     document.getElementById('pedidos-detail-view').style.display = 'none';
+    document.getElementById('pedidos-edit-view').style.display = 'none';
     renderPedidosList();
   }
   function showPedidosDetail(){
     document.getElementById('pedidos-list-view').style.display = 'none';
     document.getElementById('pedidos-detail-view').style.display = 'block';
+    document.getElementById('pedidos-edit-view').style.display = 'none';
     renderTracker();
   }
 
@@ -5861,6 +5972,11 @@ var QRCode;
     if(!order) return;
     document.getElementById('pedido-detail-code').textContent = order.code;
     document.getElementById('pedido-detail-sub').textContent = order.supplier_name + ' · pedido em ' + fmtDateStr(order.order_date);
+    var obsBox = document.getElementById('pedido-detail-obs');
+    obsBox.style.display = order.obs ? 'block' : 'none'; obsBox.textContent = order.obs ? 'Observações: ' + order.obs : '';
+    var edBox = document.getElementById('pedido-detail-edited');
+    edBox.style.display = order.edit_count > 0 ? 'flex' : 'none';
+    if(order.edit_count > 0) document.getElementById('pedido-detail-edited-txt').textContent = (order.edit_count === 1 ? 'Editado 1 vez' : 'Editado ' + order.edit_count + ' vezes') + (order.edited_by ? ' · última por ' + order.edited_by : '');
 
     var statusRank = STATUS_ORDER.indexOf(order.status) + 1;
     var track = document.getElementById('tracker');
@@ -5903,7 +6019,8 @@ var QRCode;
 
   // Builds the WhatsApp text using WhatsApp's own formatting (*bold*), one block per item and a clear total.
   // plain = true: without emojis (the WhatsApp button); false: with emojis (copy and paste). See buildQuotationMessage.
-  function buildWhatsAppMessage(order, supplier, items, plain){
+  function buildWhatsAppMessage(order, supplier, items, plain, opts){
+    opts = opts || {};
     var SEP = '━━━━━━━━━━━━━━';
     var compact = items.length > 15; // very long orders: one line per item so the link stays short enough
     var E = plain ? { star: '', box: '', pen: 'Obs: ', ok: '', clock: '' } : { star: ' \u2B50', box: '\u2611\uFE0F ', pen: '\u270F\uFE0F ', ok: '\u2705 ', clock: '\u23F0 ' };
@@ -5912,9 +6029,9 @@ var QRCode;
     if(!total && items.length) total = items.reduce(function(sum, it){ return sum + it.qty * it.price; }, 0);
     var lines = [];
     lines.push('*PAULU\'S RESTAURANTES*' + E.star);
-    lines.push('*Pedido ' + order.code + '*');
+    lines.push('*Pedido ' + order.code + (opts.corrected ? ' (CORRIGIDO)' : '') + '*');
     lines.push('');
-    lines.push('Olá' + (supplier ? ', *' + supplier.name + '*' : '') + '! Segue o nosso pedido:');
+    lines.push('Olá' + (supplier ? ', *' + supplier.name + '*' : '') + (opts.corrected ? '! Atualizamos o nosso pedido. Esta versão corrigida substitui a anterior:' : '! Segue o nosso pedido:'));
     lines.push('');
     lines.push(E.box + '*ITENS*');
     lines.push(SEP);
@@ -5935,6 +6052,13 @@ var QRCode;
     lines.push(SEP);
     lines.push(E.ok + '*TOTAL: ' + money(total || 0) + '*');
     lines.push(E.clock + '*Entrega prevista:* ' + fmtDateStr(order.delivery_date));
+    if(order.obs) lines.push((plain ? '' : E.pen) + '*Observações:* ' + order.obs);
+    var changeLines = opts.changes ? changeLinesText(opts.changes) : [];
+    if(changeLines.length){
+      lines.push('');
+      lines.push('*O QUE MUDOU*');
+      changeLines.forEach(function(l){ lines.push('• ' + l); });
+    }
     if(order.id){
       lines.push('');
       lines.push(E.ok + '*Para CONFIRMAR o pedido, toque no link:*');
@@ -5959,7 +6083,7 @@ var QRCode;
     card.innerHTML =
       '<div class="row" style="justify-content:space-between; align-items:flex-start;">' +
         '<div>' +
-          '<div class="row-title">' + order.code + ' · ' + order.supplier_name + '</div>' +
+          '<div class="row-title">' + order.code + ' · ' + order.supplier_name + (order.edit_count > 0 ? ' <span class="badge badge-amber" title="Editado' + (order.edited_by ? ' por ' + escHtml(order.edited_by) : '') + '">Editado</span>' : '') + '</div>' +
           '<div class="row-sub">' + fmtDateStr(order.order_date) + ' · ' + money(Number(order.total) || 0) + (order.created_by ? ' · por ' + escHtml(order.created_by) : '') + '</div>' +
         '</div>' +
         '<span class="badge ' + badgeClass + '">' + (STATUS_LABELS[order.status] || order.status) + '</span>' +
@@ -5968,6 +6092,7 @@ var QRCode;
         (isDraft ? '<button class="btn btn-primary" data-action="confirmar-rascunho" data-id="' + order.id + '" style="padding:8px 14px;">Confirmar pedido</button>' : '') +
         '<button class="btn btn-ghost" data-action="ver-pedido" data-id="' + order.id + '" style="padding:8px 14px;">Ver</button>' +
         '<button class="btn btn-ghost" data-action="editar-pedido" data-id="' + order.id + '" style="padding:8px 14px;">Editar</button>' +
+        (order.edit_count > 0 ? '<button class="btn btn-ghost" data-action="ver-alteracoes" data-id="' + order.id + '" style="padding:8px 14px;">Ver alterações</button>' : '') +
         '<button class="btn btn-ghost" data-action="excluir-pedido" data-id="' + order.id + '" style="padding:8px 14px; color:var(--red);">Excluir</button>' +
       '</div>';
     return card;
@@ -5976,7 +6101,6 @@ var QRCode;
   var pedidoSearchTerm = '';
   var pedOwner = '';
   document.getElementById('ped-owner-filter').addEventListener('change', function(){ pedOwner = this.value; renderPedidosList(); });
-  var editingOrderId = null;
 
   function renderPedidosList(){
     var list = document.getElementById('pedidos-list');
@@ -6015,47 +6139,393 @@ var QRCode;
   });
   document.getElementById('pedido-voltar').addEventListener('click', showPedidosList);
 
-  function openOrderEditForm(order){
-    editingOrderId = order.id;
-    document.getElementById('pe-id').value = order.id;
-    document.getElementById('pe-code').value = order.code;
-    var statusSel = document.getElementById('pe-status');
-    var deliveredOpt = statusSel.querySelector('option[value="entregue"]');
-    if(isOrderDelivered(order)){
-      if(!deliveredOpt){ deliveredOpt = document.createElement('option'); deliveredOpt.value = 'entregue'; deliveredOpt.textContent = 'Entregue e conferido'; statusSel.appendChild(deliveredOpt); }
-    } else if(deliveredOpt){ deliveredOpt.remove(); }
-    statusSel.value = order.status;
-    document.getElementById('pe-entrega').value = order.delivery_date || '';
-    document.getElementById('pe-total').value = order.total;
-    document.getElementById('pedido-edit-form').style.display = 'block';
+  /* ---------- Editar pedido: tela completa, selo "Editado" e histórico (quem, quando, antes → depois) ---------- */
+  var oe = null;   // pedido em edição: { order, items, removed, delivered, origSupplierId, origDate, origObs, origStatus }
+  var OE_STATUS = ['rascunho', 'enviado', 'confirmado', 'a_caminho'];
+  function oeEl(id){ return document.getElementById(id); }
+  function unitLbl(u){ return UNIT_LABELS[u] || 'un'; }
+  function qtyUnitText(q, u){ return fmtQty(q) + ' ' + unitLbl(u); }
+  function describeChange(c){   // each change saved by the database, in words: { label, from, to }
+    var n = c.name || '';
+    switch(c.t){
+      case 'supplier': return { label: 'Fornecedor', from: c.from || '—', to: c.to || '—' };
+      case 'delivery': return { label: 'Data de entrega', from: c.from ? fmtDateStr(c.from) : 'sem data', to: c.to ? fmtDateStr(c.to) : 'sem data' };
+      case 'obs': return { label: 'Observações do pedido', from: c.from || 'vazio', to: c.to || 'vazio' };
+      case 'qty': return { label: n + ', quantidade', from: qtyUnitText(c.from, c.unit), to: qtyUnitText(c.to, c.unit) };
+      case 'price': return { label: n + ', preço', from: money(c.from), to: money(c.to) };
+      case 'item_obs': return { label: n + ', observação', from: c.from || 'vazio', to: c.to || 'vazio' };
+      case 'removed': return { label: n, from: qtyUnitText(c.qty, c.unit) + ' × ' + money(c.price), to: 'removido do pedido' };
+      case 'added': return { label: n, from: 'não estava no pedido', to: qtyUnitText(c.qty, c.unit) + ' × ' + money(c.price) };
+    }
+    return { label: String(c.t || ''), from: '', to: '' };
   }
-  function closeOrderEditForm(){
-    document.getElementById('pedido-edit-form').style.display = 'none';
-    editingOrderId = null;
+  function changeLinesText(changes){   // for the message to the supplier (only sent when the supplier stayed the same)
+    return (changes || []).map(function(c){
+      var d = describeChange(c);
+      if(c.t === 'removed') return d.label + ': saiu do pedido';
+      if(c.t === 'added') return d.label + ': incluído, ' + d.to;
+      return d.label + ': de ' + d.from + ' para ' + d.to;
+    });
   }
-  document.getElementById('pedido-edit-cancel').addEventListener('click', closeOrderEditForm);
-  document.getElementById('pedido-edit-save').addEventListener('click', async function(){
-    if(!editingOrderId) return;
-    var payload = {
-      code: document.getElementById('pe-code').value.trim(),
-      status: document.getElementById('pe-status').value,
-      delivery_date: document.getElementById('pe-entrega').value || null,
-      total: parseMoneyFlexible(document.getElementById('pe-total').value) || 0
+
+  function oeQtyChanged(it){ return !!(it.orig && Number(it.qty) !== Number(it.orig.qty)); }
+  function oeItemChanged(it){ return !!(it.orig && (oeQtyChanged(it) || Number(it.price) !== Number(it.orig.price) || (COLS.obsO && (it.obs || '') !== (it.orig.obs || '')))); }
+  // the same rule the database uses: in a delivered order what ARRIVED counts; a line nobody received counts as ordered
+  function oeCountedQty(it){
+    if(!oe.delivered || !it.orig) return Number(it.qty) || 0;
+    if(it.receiveStatus === 'devolvido') return 0;
+    if(it.receiveStatus === 'parcial') return Number(it.receivedQty) || 0;
+    if(it.receiveStatus === 'recebido') return it.receivedQty != null ? Number(it.receivedQty) : Number(it.orig.qty);
+    return Number(it.qty) || 0;
+  }
+  function oeTotal(){ return round2(oe.items.reduce(function(s, it){ return s + lineValue(oeCountedQty(it), it.price); }, 0)); }
+  function oeHeader(){
+    return {
+      supplierId: oeEl('oe-forn').value,
+      date: oeEl('oe-entrega').value || '',
+      obs: oeEl('oe-obs').value.trim(),
+      status: oeEl('oe-status').value
     };
-    payload.confirmed = payload.status === 'entregue';
+  }
+  function oeHasChanges(){
+    if(!oe) return false;
+    var h = oeHeader();
+    if(h.supplierId !== oe.origSupplierId || h.date !== oe.origDate || h.obs !== oe.origObs) return true;
+    if(oeEl('oe-status-wrap').style.display !== 'none' && h.status !== oe.origStatus) return true;
+    return oe.removed.length > 0 || oe.items.some(function(it){ return !it.orig || oeItemChanged(it); });
+  }
+
+  function oeWasNote(it){
+    if(!it.orig) return '<span style="color:var(--green);">Produto incluído</span>';
+    var parts = [];
+    if(oeQtyChanged(it)) parts.push('quantidade era ' + fmtQty(it.orig.qty));
+    if(Number(it.price) !== Number(it.orig.price)) parts.push('preço era ' + money(it.orig.price));
+    if(COLS.obsO && (it.obs || '') !== (it.orig.obs || '')) parts.push('observação alterada');
+    return parts.join(' · ');
+  }
+  function oeRowHtml(it, i){
+    var u = unitLbl(it.unit);
+    return '<div class="oe-item' + (!it.orig ? ' new' : (oeItemChanged(it) ? ' chg' : '')) + (COLS.obsO && it.obs ? ' show-obs' : '') + '" data-oe-row="' + i + '">' +
+      '<div class="oe-nm"><div class="oe-name">' + escHtml(it.name) + '</div><div class="oe-un">' + escHtml(u) + (oe.delivered && it.orig && it.receiveStatus !== 'pendente' ? ' · já conferido' : '') + '</div><div class="oe-was" data-oe-was>' + oeWasNote(it) + '</div>' + (COLS.obsO ? '<button type="button" class="link-btn oe-obs-btn" data-oe-obs-toggle="' + i + '">Observação do item</button>' : '') + '</div>' +
+      '<div class="oe-f"><label class="oe-lb" for="oe-q-' + i + '">Quantidade</label><input id="oe-q-' + i + '" class="oe-in" type="text" inputmode="decimal" data-oe="qty" data-idx="' + i + '" value="' + escHtml(fmtQtyInput(it.qty)) + '" aria-label="Quantidade de ' + escHtml(it.name) + ' (' + escHtml(u) + ')"></div>' +
+      '<div class="oe-f"><label class="oe-lb" for="oe-p-' + i + '">Preço (R$)</label><input id="oe-p-' + i + '" class="oe-in" type="text" inputmode="decimal" data-oe="price" data-idx="' + i + '" value="' + (Number(it.price) > 0 ? escHtml(fmtPriceInput(it.price)) : '') + '" placeholder="0,00" aria-label="Preço unitário de ' + escHtml(it.name) + '"></div>' +
+      '<div class="oe-tot" data-oe-tot>' + money(lineValue(it.qty, it.price)) + '</div>' +
+      '<button type="button" class="oe-x" data-oe-remove="' + i + '" aria-label="Remover ' + escHtml(it.name) + ' do pedido" title="Remover do pedido">&times;</button>' +
+      (COLS.obsO ? '<div class="oe-obsrow"><input class="oe-in" type="text" maxlength="140" data-oe="obs" data-idx="' + i + '" value="' + escHtml(it.obs || '') + '" placeholder="Observação do item: marca, tipo…" aria-label="Observação de ' + escHtml(it.name) + '"></div>' : '') +
+    '</div>';
+  }
+  function oeUpdateSummary(){
+    var total = oeTotal();
+    var changed = oe.items.filter(function(it){ return it.orig && oeItemChanged(it); }).length;
+    var added = oe.items.filter(function(it){ return !it.orig; }).length;
+    var txt = [];
+    if(changed) txt.push(changed + (changed === 1 ? ' item alterado' : ' itens alterados'));
+    if(oe.removed.length) txt.push(oe.removed.length + (oe.removed.length === 1 ? ' removido' : ' removidos'));
+    if(added) txt.push(added + (added === 1 ? ' incluído' : ' incluídos'));
+    oeEl('oe-sum-note').textContent = txt.length ? txt.join(', ') : 'Nenhuma alteração nos itens';
+    oeEl('oe-new-total').textContent = money(total);
+    var old = oeEl('oe-old-total');
+    var base = Number(oe.order.total) || 0;
+    old.textContent = money(base);
+    old.style.display = Math.abs(total - base) < 0.005 ? 'none' : 'inline';
+    oeEl('oe-count-note').textContent = oe.items.length + (oe.items.length === 1 ? ' item no pedido' : ' itens no pedido');
+  }
+  function oeRenderRemoved(){
+    var box = oeEl('oe-removed');
+    if(!oe.removed.length){ box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = 'block';
+    box.innerHTML = '<div class="oe-rm-title">Saem do pedido ao salvar</div>' + oe.removed.map(function(it, i){
+      return '<div class="oe-rm-row"><span>' + escHtml(it.name) + ' · ' + escHtml(qtyUnitText(it.orig.qty, it.unit)) + ' × ' + money(it.orig.price) + '</span><button type="button" class="link-btn" data-oe-undo="' + i + '">Desfazer</button></div>';
+    }).join('');
+  }
+  function oeRenderItems(){
+    oeEl('oe-items').innerHTML = oe.items.length ? oe.items.map(oeRowHtml).join('') : '<div class="row-sub" style="padding:12px 4px;">O pedido está sem itens. Inclua um produto para poder salvar.</div>';
+    oeRenderRemoved();
+    oeUpdateSummary();
+  }
+  function oeFillSuppliers(selectedId){
+    var list = SUPPLIERS.slice().sort(function(a, b){ return String(a.name).localeCompare(String(b.name), 'pt-BR'); });
+    if(!list.some(function(s){ return s.id === selectedId; })) list.unshift({ id: selectedId, name: oe.order.supplier_name || 'Fornecedor atual' });
+    oeEl('oe-forn').innerHTML = list.map(function(s){ return '<option value="' + escHtml(s.id) + '"' + (s.id === selectedId ? ' selected' : '') + '>' + escHtml(s.name) + '</option>'; }).join('');
+  }
+  function showOrderEditor(){
+    oeEl('pedidos-list-view').style.display = 'none';
+    oeEl('pedidos-detail-view').style.display = 'none';
+    oeEl('pedidos-edit-view').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  async function openOrderEditor(order){
+    if(!dbReady || !order.id || String(order.id).indexOf('local_') === 0){ alert('Sem conexão com o banco de dados agora. Verifique sua internet e tente de novo.'); return; }
+    var loaded;
     try{
-      if(dbReady) check(await db.from('orders').update(payload).eq('id', editingOrderId), 'Editar pedido');
-      var idx = ORDERS.findIndex(function(o){ return o.id === editingOrderId; });
-      if(idx > -1) ORDERS[idx] = Object.assign({}, ORDERS[idx], payload);
-    } catch(err){
-      console.error('Erro ao salvar pedido', err);
-      alert('Não foi possível salvar as alterações.\n\nDetalhe técnico: ' + (err && err.message ? err.message : err));
+      await loadOrderItems(order.id);
+      loaded = state.currentOrderItems.slice();
+    } catch(err){ alert('Não foi possível abrir o pedido.'); return; }
+    var delivered = isOrderDelivered(order);
+    oe = {
+      order: order, delivered: delivered, removed: [],
+      origSupplierId: order.supplier_id, origDate: order.delivery_date ? String(order.delivery_date).slice(0, 10) : '', origObs: order.obs || '', origStatus: order.status,
+      items: loaded.map(function(it){
+        return { itemId: it.itemId, productId: it.productId, name: it.name, unit: it.unit, qty: it.qty, price: Number(it.price) || 0, obs: it.obs || '',
+                 receiveStatus: it.receiveStatus, receivedQty: it.receivedQty, orig: { qty: it.qty, price: Number(it.price) || 0, obs: it.obs || '' } };
+      })
+    };
+    oeEl('oe-title').textContent = 'Editar pedido ' + order.code;
+    var b = oeEl('oe-badge'); b.textContent = STATUS_LABELS[order.status] || order.status;
+    oeEl('oe-sub').textContent = 'Pedido em ' + fmtDateStr(order.order_date) + (order.created_by ? ' · por ' + order.created_by : '');
+    oeEl('oe-warn').style.display = delivered ? 'flex' : 'none';
+    oeFillSuppliers(order.supplier_id);
+    oeEl('oe-supplier-note').style.display = 'none';
+    oeEl('oe-entrega').value = oe.origDate;
+    oeEl('oe-obs').value = oe.origObs;
+    var stWrap = oeEl('oe-status-wrap');
+    stWrap.style.display = delivered ? 'none' : '';
+    oeEl('oe-status').value = OE_STATUS.indexOf(order.status) > -1 ? order.status : 'enviado';
+    oeEl('oe-add-box').style.display = 'none';
+    oeEl('oe-add-search').value = '';
+    oeEl('oe-save').disabled = false; oeEl('oe-save').textContent = 'Salvar alterações';
+    oeRenderItems();
+    showOrderEditor();
+  }
+  function closeOrderEditor(){
+    oe = null;
+    showPedidosList();
+  }
+  async function cancelOrderEditor(){
+    if(oe && oeHasChanges() && !confirm('Descartar as alterações feitas neste pedido?')) return;
+    closeOrderEditor();
+  }
+
+  var oeView = oeEl('pedidos-edit-view');
+  oeView.addEventListener('input', function(e){
+    if(!oe) return;
+    var f = e.target.closest('[data-oe]');
+    if(!f) return;
+    var it = oe.items[Number(f.dataset.idx)];
+    if(!it) return;
+    if(f.dataset.oe === 'obs'){ it.obs = f.value; }
+    else {
+      var v = f.dataset.oe === 'qty' ? parseQtyInput(f.value) : parseMoneyFlexible(f.value);
+      f.style.borderColor = (v === null && f.value.trim() !== '') ? 'var(--red)' : '';
+      if(f.dataset.oe === 'qty') it.qty = v === null ? 0 : v; else it.price = v === null ? 0 : v;
+    }
+    var row = f.closest('[data-oe-row]');
+    row.classList.toggle('chg', !!it.orig && oeItemChanged(it));
+    row.querySelector('[data-oe-tot]').textContent = money(lineValue(it.qty, it.price));
+    row.querySelector('[data-oe-was]').innerHTML = it.orig && !oeItemChanged(it) ? '' : oeWasNote(it);
+    oeUpdateSummary();
+  });
+  oeView.addEventListener('change', function(e){
+    if(!oe) return;
+    if(e.target.id === 'oe-forn'){
+      oeEl('oe-supplier-note').style.display = e.target.value === oe.origSupplierId ? 'none' : 'block';
       return;
     }
-    closeOrderEditForm();
-    renderPedidosList();
-    renderResumoMes();
+    var f = e.target.closest('[data-oe]');
+    if(!f) return;
+    var it = oe.items[Number(f.dataset.idx)];
+    if(!it) return;
+    if(f.dataset.oe === 'qty' && it.qty > 0) f.value = fmtQtyInput(it.qty);
+    if(f.dataset.oe === 'price' && it.price > 0) f.value = fmtPriceInput(it.price);
   });
+  function oeSearchProducts(){
+    var term = normalizeText(oeEl('oe-add-search').value).trim();
+    var inOrder = {}; oe.items.forEach(function(it){ if(it.productId) inOrder[it.productId] = true; });
+    var res = PRODUCTS.filter(function(p){ return p.dbId && !inOrder[p.dbId] && (!term || normalizeText(p.name).indexOf(term) > -1); }).slice(0, 8);
+    oeEl('oe-add-results').innerHTML = res.length ? res.map(function(p){
+      return '<button type="button" class="oe-res" data-oe-add="' + escHtml(p.dbId) + '"><span>' + escHtml(p.name) + '</span><span class="oe-un">' + escHtml(unitLbl(p.unit)) + '</span></button>';
+    }).join('') : '<div class="row-sub" style="padding:8px 4px;">Nenhum produto encontrado' + (term ? ' para “' + escHtml(oeEl('oe-add-search').value.trim()) + '”' : '') + '.</div>';
+  }
+  oeEl('oe-add-search').addEventListener('input', oeSearchProducts);
+  oeEl('oe-add').addEventListener('click', function(){
+    var box = oeEl('oe-add-box'), open = box.style.display !== 'none';
+    box.style.display = open ? 'none' : 'block';
+    if(!open){ oeEl('oe-add-search').value = ''; oeSearchProducts(); oeEl('oe-add-search').focus(); }
+  });
+  oeView.addEventListener('click', function(e){
+    if(!oe) return;
+    var ot = e.target.closest('[data-oe-obs-toggle]');
+    if(ot){
+      var orow = ot.closest('[data-oe-row]'); orow.classList.toggle('show-obs');
+      if(orow.classList.contains('show-obs')) orow.querySelector('[data-oe="obs"]').focus();
+      return;
+    }
+    var rm = e.target.closest('[data-oe-remove]');
+    if(rm){
+      var it = oe.items[Number(rm.dataset.oeRemove)];
+      if(it){ oe.items.splice(Number(rm.dataset.oeRemove), 1); if(it.orig) oe.removed.push(it); oeRenderItems(); }
+      return;
+    }
+    var undo = e.target.closest('[data-oe-undo]');
+    if(undo){
+      var back = oe.removed.splice(Number(undo.dataset.oeUndo), 1)[0];
+      if(back){ oe.items.push(back); oeRenderItems(); }
+      return;
+    }
+    var add = e.target.closest('[data-oe-add]');
+    if(add){
+      var p = PRODUCTS.filter(function(x){ return x.dbId === add.dataset.oeAdd; })[0];
+      if(!p) return;
+      var gone = oe.removed.filter(function(r){ return r.productId === p.dbId; })[0];
+      if(gone){ oe.removed.splice(oe.removed.indexOf(gone), 1); oe.items.push(gone); }   // it was already in the order: bring it back as it was
+      else {
+        var h = lastPriceFor(p.dbId, oeEl('oe-forn').value) || lastPriceFor(p.dbId);
+        oe.items.push({ itemId: null, productId: p.dbId, name: p.name, unit: p.unit, qty: 1, price: h ? Number(h.price) : (Number(p.price) || 0), obs: '', receiveStatus: 'pendente', receivedQty: null, orig: null });
+      }
+      oeEl('oe-add-box').style.display = 'none';
+      oeRenderItems();
+      var q = oeEl('oe-q-' + (oe.items.length - 1)); if(q){ q.focus(); q.select(); }
+    }
+  });
+  oeEl('oe-voltar').addEventListener('click', cancelOrderEditor);
+  oeEl('oe-cancel').addEventListener('click', cancelOrderEditor);
+
+  var OE_ERRORS = {
+    not_found: 'Este pedido não existe mais. Atualize a página.',
+    sem_itens: 'O pedido ficou sem itens. Inclua um produto ou cancele a edição.',
+    quantidade_ou_preco_invalido: 'Confira as quantidades e os preços: a quantidade precisa ser maior que zero e o preço não pode ser negativo.',
+    fornecedor_invalido: 'O fornecedor escolhido não existe mais. Escolha outro.',
+    produto_invalido: 'Um dos produtos incluídos não existe mais no cadastro.',
+    item_invalido: 'Um item deste pedido mudou enquanto você editava. Feche a tela, abra o pedido de novo e refaça a alteração.',
+    item_repetido: 'Um item apareceu duas vezes. Feche a tela e abra o pedido de novo.',
+    dados_invalidos: 'Algum dado está inválido (data, quantidade ou preço). Confira e tente de novo.',
+    obs_longa: 'As observações do pedido estão muito longas (máximo de 1000 letras).'
+  };
+  oeEl('oe-save').addEventListener('click', async function(){
+    if(!oe) return;
+    var btn = this, h = oeHeader();
+    if(oe.items.length === 0){ alert(OE_ERRORS.sem_itens); return; }
+    var bad = oe.items.filter(function(it){ return !(Number(it.qty) > 0); });
+    if(bad.length){ alert('Confira a quantidade de: ' + bad.map(function(it){ return it.name; }).join(', ') + '.'); return; }
+    if(oe.origDate && !h.date){ alert('Informe a data de entrega.'); return; }
+    var zero = oe.items.filter(function(it){ return !(Number(it.price) > 0) && (!it.orig || Number(it.price) !== Number(it.orig.price)); });
+    if(zero.length && !confirm(zero.length + (zero.length === 1 ? ' item está' : ' itens estão') + ' com preço R$ 0,00. Salvar assim mesmo?')) return;
+    var statusChanged = oeEl('oe-status-wrap').style.display !== 'none' && h.status !== oe.origStatus;
+    if(!oeHasChanges()){ alert('Nenhuma alteração para salvar.'); return; }
+    btn.disabled = true; btn.textContent = 'Salvando...';
+    var order = oe.order, result = null;
+    try{
+      var res = await db.rpc('save_order_edit', { p_order: order.id, p_edit: {
+        supplier_id: h.supplierId, delivery_date: h.date || null, obs: h.obs || null,
+        items: oe.items.map(function(it){ var row = { id: it.itemId, product_id: it.productId, qty: it.qty, price: it.price }; if(COLS.obsO) row.obs = it.obs || null; return row; })
+      } });
+      if(res.error){
+        var m = String(res.error.message || '');
+        if(/save_order_edit|schema cache|does not exist/i.test(m)) throw new Error('A atualização do banco (arquivo SQL) ainda não foi rodada no Supabase. Rode o arquivo atualizacao_seguranca_e_recursos.sql e tente de novo.');
+        throw new Error(m);
+      }
+      result = res.data;
+      if(!result || !result.ok) throw new Error((result && OE_ERRORS[result.reason]) || 'O banco recusou a alteração.');
+      if(statusChanged){
+        check(await db.from('orders').update({ status: h.status }).eq('id', order.id), 'Atualizar situação do pedido');
+        order.status = h.status;
+      }
+    } catch(err){
+      console.error('Erro ao salvar a edição do pedido', err);
+      btn.disabled = false; btn.textContent = 'Salvar alterações';
+      alert('Não foi possível salvar as alterações.\n\n' + (err && err.message ? err.message : err));
+      return;
+    }
+    var oldSupplierId = oe.origSupplierId;
+    if(result.changed){
+      order.supplier_id = h.supplierId; order.supplier_name = supplierName(h.supplierId); order.delivery_date = h.date || null; order.obs = h.obs || null;
+      order.total = result.total; order.edit_count = result.edit_count; order.edited_by = result.edited_by; order.edited_at = new Date().toISOString();
+      try{ await ensureQuotations(); await loadPriceHistory(); } catch(e2){ console.error('Não foi possível atualizar o histórico de preços', e2); }
+    }
+    oe = null;
+    showPedidosList();
+    renderResumoMes();
+    if(!result.changed){ showBuyerToast(statusChanged ? 'Situação do pedido atualizada.' : 'Nenhuma alteração nos itens.'); return; }
+    showBuyerToast('Pedido ' + order.code + ' atualizado e marcado como Editado.');
+    if(result.was_sent){
+      try{ await loadOrderItems(order.id); } catch(e3){}
+      openResendDialog(order, result, oldSupplierId);
+    }
+  });
+
+  /* ----- after saving: offer to send the corrected message to the supplier ----- */
+  var resendCtx = null;
+  function openResendDialog(order, result, oldSupplierId){
+    var supplier = SUPPLIERS.filter(function(s){ return s.id === order.supplier_id; })[0];
+    var changedSupplier = oldSupplierId && oldSupplierId !== order.supplier_id;
+    var opts = { corrected: !changedSupplier, changes: changedSupplier ? null : result.changes };
+    var items = state.currentOrderItems || [];
+    var plain = buildWhatsAppMessage(order, supplier, items, true, opts), emoji = buildWhatsAppMessage(order, supplier, items, false, opts);
+    resendCtx = { editId: result.edit_id, emoji: emoji };
+    oeEl('oe-sent-title').textContent = 'Pedido ' + order.code + ' atualizado';
+    oeEl('oe-sent-text').innerHTML = changedSupplier
+      ? 'O pedido passou para <b>' + escHtml(order.supplier_name) + '</b>, que ainda não recebeu nada. Mande a mensagem abaixo para ele.'
+      : 'O pedido já tinha sido enviado à <b>' + escHtml(order.supplier_name) + '</b>. Quer avisar o fornecedor da mudança?';
+    oeEl('oe-sent-msg').textContent = plain;
+    var digits = normalizePhoneForWhatsApp(supplier ? supplier.phone : null);
+    oeEl('oe-sent-wa').href = (digits ? 'https://wa.me/' + digits : 'https://wa.me/') + '?text=' + encodeURIComponent(plain);
+    var oldBox = oeEl('oe-sent-old');
+    if(changedSupplier){
+      var oldSup = SUPPLIERS.filter(function(s){ return s.id === oldSupplierId; })[0];
+      var cancelMsg = 'Olá' + (oldSup ? ', *' + oldSup.name + '*' : '') + '! Cancelamos o nosso pedido *' + order.code + '*, enviado antes para vocês. Por favor, desconsiderem. Obrigado!';
+      var od = normalizePhoneForWhatsApp(oldSup ? oldSup.phone : null);
+      oeEl('oe-sent-old-name').textContent = oldSup ? oldSup.name : 'o fornecedor anterior';
+      oeEl('oe-sent-old-wa').href = (od ? 'https://wa.me/' + od : 'https://wa.me/') + '?text=' + encodeURIComponent(cancelMsg);
+      oldBox.style.display = 'block';
+    } else oldBox.style.display = 'none';
+    oeEl('oe-sent-overlay').style.display = 'flex';
+  }
+  async function markResent(){
+    if(!resendCtx || !resendCtx.editId || resendCtx.marked) return;
+    resendCtx.marked = true;
+    try{ await db.rpc('mark_order_edit_resent', { p_edit: resendCtx.editId }); } catch(err){ console.error('Não foi possível marcar o reenvio', err); }
+  }
+  oeEl('oe-sent-wa').addEventListener('click', function(){ markResent(); });
+  oeEl('oe-sent-copy').addEventListener('click', async function(){
+    if(!resendCtx) return;
+    var ok = await copyText(resendCtx.emoji);
+    showBuyerToast(ok ? 'Mensagem copiada com emojis! É só colar no WhatsApp.' : 'Não consegui copiar automaticamente.');
+    if(ok) markResent();
+  });
+  oeEl('oe-sent-close').addEventListener('click', function(){ oeEl('oe-sent-overlay').style.display = 'none'; resendCtx = null; });
+
+  /* ----- history: who, when, before → after, and original × current ----- */
+  async function openOrderHistory(order){
+    var body = oeEl('oe-hist-body');
+    oeEl('oe-hist-title').textContent = 'Alterações do pedido ' + order.code;
+    body.innerHTML = '<div class="row-sub">Carregando…</div>';
+    oeEl('oe-hist-overlay').style.display = 'flex';
+    var edits = [], cur = [];
+    try{
+      edits = check(await db.from('order_edits').select('*').eq('order_id', order.id).order('edited_at', { ascending: false }), 'Ler histórico do pedido').data || [];
+      cur = check(await db.from('order_items').select('id,qty,qty_pedida,price,products(name,unit)').eq('order_id', order.id), 'Ler itens do pedido').data || [];
+    } catch(err){
+      console.error('Erro ao ler o histórico', err);
+      body.innerHTML = '<div class="banner banner-amber">Não foi possível ler o histórico. ' + escHtml(err && err.message ? err.message : '') + '</div>';
+      return;
+    }
+    if(!edits.length){ body.innerHTML = '<div class="row-sub">Este pedido ainda não foi editado.</div>'; return; }
+    var html = '<div class="row-sub" style="margin-bottom:14px;">' + escHtml(order.supplier_name) + ' · valor original ' + money(Number(edits[edits.length - 1].total_before) || 0) + ' · valor atual ' + money(Number(order.total) || 0) + '</div>';
+    html += '<div class="oe-hist">' + edits.map(function(ed, idx){
+      var when = ed.edited_at ? fmtDateTime(new Date(ed.edited_at)) : '';
+      var lines = (ed.changes || []).map(function(c){
+        var d = describeChange(c);
+        return '<li><span class="oe-k">' + escHtml(d.label) + '</span><span><span class="oe-from">' + escHtml(d.from) + '</span><span class="oe-arrow">→</span><span class="oe-to">' + escHtml(d.to) + '</span></span></li>';
+      }).join('');
+      var tot = Number(ed.total_before) !== Number(ed.total_after) ? '<li><span class="oe-k">Total</span><span><span class="oe-from">' + money(Number(ed.total_before) || 0) + '</span><span class="oe-arrow">→</span><span class="oe-to">' + money(Number(ed.total_after) || 0) + '</span></span></li>' : '';
+      var foot = ed.was_delivered ? '<span class="badge badge-amber">Feita depois da entrega</span> ' : '';
+      if(ed.was_sent) foot += ed.resent ? 'Mensagem reenviada ao fornecedor.' : 'Fornecedor não foi avisado.';
+      return '<div class="oe-ev' + (idx === 0 ? ' last' : '') + '"><div><b>' + escHtml(ed.edited_by || 'Comprador') + '</b> <span class="row-sub">· ' + escHtml(when) + '</span></div><ul class="oe-chg">' + lines + tot + '</ul>' + (foot ? '<div class="row-sub" style="margin-top:8px;">' + foot + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+    var origItems = edits[edits.length - 1].items_before || [];
+    function cmpCol(title, rows){
+      var t = rows.reduce(function(s, r){ return s + lineValue(r.qty, r.price); }, 0);
+      return '<div class="card"><div class="oe-cap">' + title + '</div>' + rows.map(function(r){
+        return '<div class="oe-cmp-row"><span>' + escHtml(r.name) + ' ' + escHtml(qtyUnitText(r.qty, r.unit)) + ' × ' + money(r.price) + '</span><b>' + money(lineValue(r.qty, r.price)) + '</b></div>';
+      }).join('') + '<div class="oe-cmp-row oe-cmp-sum"><span class="row-sub">Total pedido</span><b>' + money(round2(t)) + '</b></div></div>';
+    }
+    var curRows = cur.map(function(r){ return { name: r.products ? r.products.name : 'Produto', unit: r.products ? r.products.unit : null, qty: Number(r.qty_pedida != null ? r.qty_pedida : r.qty), price: Number(r.price) }; })
+      .sort(function(a, b){ return a.name.localeCompare(b.name, 'pt-BR'); });
+    html += '<h3 style="font-size:15px; margin:20px 0 10px;">Pedido original × atual</h3><div class="oe-cmp">' + cmpCol('Original', origItems.map(function(r){ return { name: r.name, unit: r.unit, qty: Number(r.qty), price: Number(r.price) }; })) + cmpCol('Atual', curRows) + '</div>';
+    body.innerHTML = html;
+  }
+  oeEl('oe-hist-close').addEventListener('click', function(){ oeEl('oe-hist-overlay').style.display = 'none'; });
+  oeEl('oe-hist-overlay').addEventListener('click', function(e){ if(e.target === this) this.style.display = 'none'; });
 
   buyerRoot.addEventListener('click', async function(e){
     var confirmBtn = e.target.closest('[data-action="confirmar-rascunho"]');
@@ -6114,9 +6584,15 @@ var QRCode;
       if(!order2) return;
       if(await refreshDelivered(order2)){
         redrawAfterLock();
-        if(!confirm('⚠️ O pedido ' + order2.code + ' já foi ENTREGUE e está fechado.\n\nTem certeza de que quer editar?')) return;
+        if(!confirm('⚠️ O pedido ' + order2.code + ' já foi ENTREGUE e está fechado.\n\nTem certeza de que quer editar? A alteração fica gravada no histórico do pedido.')) return;
       }
-      openOrderEditForm(order2);
+      await openOrderEditor(order2);
+      return;
+    }
+    var histBtn = e.target.closest('[data-action="ver-alteracoes"], [data-action="ver-alteracoes-detail"]');
+    if(histBtn){
+      var hOrder = histBtn.dataset.action === 'ver-alteracoes-detail' ? state.viewingOrder : ORDERS.filter(function(o){ return String(o.id) === histBtn.dataset.id; })[0];
+      if(hOrder) await openOrderHistory(hOrder);
       return;
     }
     var delBtn = e.target.closest('[data-action="excluir-pedido"]');
@@ -6963,13 +7439,13 @@ var QRCode;
   /* ---------- Atualização automática: dois compradores podem trabalhar ao mesmo tempo ---------- */
   var syncBusy = false, syncTick = 0;
   function anyDialogOpen(){
-    var flexOpen = ['bulk-overlay', 'gen-overlay', 'share-overlay', 'review-overlay', 'pack-overlay'].some(function(id){ var el = document.getElementById(id); return el && el.style.display === 'flex'; });
-    var blockOpen = ['fornecedor-form', 'produto-form', 'pedido-edit-form'].some(function(id){ var el = document.getElementById(id); return el && el.style.display === 'block'; });
+    var flexOpen = ['bulk-overlay', 'gen-overlay', 'share-overlay', 'review-overlay', 'pack-overlay', 'oe-sent-overlay', 'oe-hist-overlay'].some(function(id){ var el = document.getElementById(id); return el && el.style.display === 'flex'; });
+    var blockOpen = ['fornecedor-form', 'produto-form', 'pedidos-edit-view'].some(function(id){ var el = document.getElementById(id); return el && el.style.display === 'block'; });
     return flexOpen || blockOpen;
   }
   function dataSignature(){
     return JSON.stringify([
-      ORDERS.map(function(o){ return [o.id, o.status, o.total, o.confirmed, o.delivery_date]; }),
+      ORDERS.map(function(o){ return [o.id, o.status, o.total, o.confirmed, o.delivery_date, o.edit_count, o.supplier_id]; }),
       QUOTATIONS.map(function(q){ return [q.id, q.status, q.items.map(function(it){ return [it.id, it.qty, it.allocations.map(function(a){ return [a.id, a.supplierId, a.qty, a.price, a.orderId]; })]; })]; }),
       Object.keys(RESPONSES).sort().map(function(k){ return [k, RESPONSES[k].map(function(r){ return [r.id, r.updatedAt ? r.updatedAt.getTime() : 0]; })]; }),
       HISTORY.length, SUPPLIERS.length, PRODUCTS.length
